@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { margin-bottom: 30px; }
+        input[type="text"] { padding: 8px; width: 300px; }
+        input[type="submit"] { padding: 8px 16px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 8px; background: #f4f4f4; margin: 5px 0; }
+        .completed { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+
+    <!-- Form to add new task -->
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter a new task..." required>
+        <input type="submit" value="Add Task">
+    </form>
+
+    <!-- List of tasks -->
+    <h2>Tasks:</h2>
+    <ul>
+        {% for task in tasks %}
+            <li {% if task.completed %}class="completed"{% endif %}>
+                {{ task.title }}
+                {% if task.completed %}(Done){% endif %}
+            </li>
+        {% empty %}
+            <li>No tasks yet! Add one above.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
